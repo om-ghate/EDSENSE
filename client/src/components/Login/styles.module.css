@@ -1,98 +1,252 @@
-.login_container {
-	width: 100%;
-	min-height: 100vh;
-	background-color: #f5f5f5;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+.auth_page {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.login_form_container {
-	width: 900px;
-	height: 500px;
-	display: flex;
-	border-radius: 10px;
-	box-shadow: 0px 3px 3px -2px rgb(0 0 0 / 20%),
-		0px 3px 4px 0px rgb(0 0 0 / 14%), 0px 1px 8px 0px rgb(0 0 0 / 12%);
+.auth_card {
+  width: 100%;
+  max-width: 960px;
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12);
+  border: 1px solid #e2e8f0;
 }
 
-.left {
-	flex: 2;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	background-color: white;
-	border-top-left-radius: 10px;
-	border-bottom-left-radius: 10px;
+.form_section {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.form_container {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+.top_nav_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
 }
 
-.form_container h1 {
-	font-size: 40px;
-	margin-top: 0;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand_badge {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+
+.brand_text {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.back_home_link {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  transition: color 0.2s;
+}
+
+.back_home_link:hover {
+  color: #1e3a8a;
+  text-decoration: underline;
+}
+
+.heading_group h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.heading_group p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input_group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input_group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
 }
 
 .input {
-	outline: none;
-	border: none;
-	width: 370px;
-	padding: 15px;
-	border-radius: 10px;
-	background-color: #edf5f3;
-	margin: 5px 0;
-	font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #f8fafc;
+  font-size: 14px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: #1e3a8a;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.password_wrapper {
+  position: relative;
+}
+
+.toggle_btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #1e3a8a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .error_msg {
-	width: 370px;
-	padding: 15px;
-	margin: 5px 0;
-	font-size: 14px;
-	background-color: #f34646;
-	color: white;
-	border-radius: 5px;
-	text-align: center;
+  padding: 10px 14px;
+  font-size: 13px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
 }
 
-.right {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	background-color: #3bb19b;
-	border-top-right-radius: 10px;
-	border-bottom-right-radius: 10px;
+.submit_btn {
+  margin-top: 8px;
+  padding: 13px;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
 }
 
-.right h1 {
-	margin-top: 0;
-	color: white;
-	font-size: 40px;
-	align-self: center;
+.submit_btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
 }
 
-.white_btn,
-.green_btn {
-	border: none;
-	outline: none;
-	padding: 12px 0;
-	background-color: white;
-	border-radius: 20px;
-	width: 180px;
-	font-weight: bold;
-	font-size: 14px;
-	cursor: pointer;
+.switch_text {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
 }
 
-.green_btn {
-	background-color: #3bb19b;
-	color: white;
-	margin: 10px;
+.switch_link {
+  color: #1e3a8a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.switch_link:hover {
+  text-decoration: underline;
+}
+
+/* Right Brand Panel */
+.brand_section {
+  background: linear-gradient(155deg, #1e3a8a 0%, #172554 100%);
+  color: #ffffff;
+  padding: 48px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.brand_content {
+  max-width: 280px;
+}
+
+.gold_pill {
+  display: inline-block;
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.brand_content h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  line-height: 1.25;
+}
+
+.brand_content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0 0 28px;
+}
+
+.outline_btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #fbbf24;
+  border: 1.5px solid #fbbf24;
+  padding: 11px 28px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.outline_btn:hover {
+  background-color: #fbbf24;
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .auth_card {
+    grid-template-columns: 1fr;
+  }
+  .brand_section {
+    display: none;
+  }
+  .form_section {
+    padding: 36px 24px;
+  }
 }

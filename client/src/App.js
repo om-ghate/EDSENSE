@@ -2,21 +2,23 @@ import { Route, Routes, Navigate } from "react-router-dom";
 import Main from "./components/Main/Main";
 import Signup from "./components/Singup";
 import Login from "./components/Login";
+import Landing from "./components/Landing";
+import Test from "./components/Test/Test";
 
 function App() {
-	const user = localStorage.getItem("token");
-	const payload = localStorage.getItem("payload")
+  const user = localStorage.getItem("token");
+  const payload = localStorage.getItem("payload");
 
-	return (
-		<Routes>
-			{user && payload && <Route path="/" exact element={<Main />} />}
-			<Route path="/signup" exact element={<Signup />} />
-			<Route path="/login" exact element={<Login />} />
-			{!user && <Route path="*" element={<Navigate to="/login" replace />} />}
-			{user && payload && <Route path="*" element={<Navigate to="/" replace />} />}
-			
-		</Routes>
-	);
+  return (
+    <Routes>
+      <Route path="/" exact element={<Landing />} />
+      {user && payload && <Route path="/main" exact element={<Main />} />}
+      {user && payload && <Route path="/test" exact element={<Test />} />}
+      <Route path="/signup" exact element={<Signup />} />
+      <Route path="/login" exact element={<Login />} />
+      <Route path="*" element={<Navigate replace to="/" />} />
+    </Routes>
+  );
 }
 
 export default App;

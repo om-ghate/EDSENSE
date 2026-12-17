@@ -64,9 +64,8 @@ var randomIndex;
 
 // ---------- Array Creation to store the answer End ----------------------------------------------------------------------------
 
-const payload = JSON.parse(localStorage.getItem("payload"));
-console.log(payload);
 const Test = () => {
+  const payload = JSON.parse(localStorage.getItem("payload") || "null");
   const [showOverlay, setShowOverlay] = useState(false);
   const [exhaust, setExhaust] = useState(false);
   const [gameover, setGameover] = useState(false);
@@ -724,44 +723,29 @@ const Test = () => {
 
   // Restart Func and Use Effect End ----------------------------------------------------------------------------------------------------------
 
-  // Function to start the quiz
-  const startQuiz = () => {
+  // Auto-start the quiz immediately when /test mounts (no duplicate Start Quiz screen)
+  useEffect(() => {
     setSeconds(0);
     setMinutes(0);
     setStarted(true);
     generateQuestion();
 
     //! Display Overlay for Stage 1 : Addition START
-    setShowOverlay(true); // Set the state to true to display the overlay
-
-    setTimeout(() => {
-      setShowOverlay(false); // Hide the overlay after 5 seconds
+    setShowOverlay(true);
+    const overlayTimer = setTimeout(() => {
+      setShowOverlay(false);
     }, 5000);
     //* Display Overlay for Stage 1 : Addition END
-  };
 
-  // Render start screen if quiz has not started
-  if (!started) {
-    return (
-      <div className="start">
-        <div className="start-inner">
-          <h1>Welcome to the Quiz!</h1>
-          <p>Click the button below to start the quiz.</p>
-          <div className="start-btn-class">
-            <button className="start-btn" onClick={startQuiz}>
-              Start Quiz
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+    return () => clearTimeout(overlayTimer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sendUserResult = async (e) => {
     try {
       const url = "https://edsensebackend.onrender.com/api/usersResult";
       const { data: res } = await axios.post(url, {
-        email: payload.email,
+        email: payload ? payload.email : "",
         Q_arr: Q_arr,
         Timer: Timer,
         R_ans: R_ans,
